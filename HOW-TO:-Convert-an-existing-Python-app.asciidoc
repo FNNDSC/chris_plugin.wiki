@@ -58,6 +58,8 @@ It should look like this:
 .setup.py
 [source,python]
 ----
+from setuptools import setup
+
 setup(
     name             = 'chris-plugin-example',
     version          = '1.0.0',
