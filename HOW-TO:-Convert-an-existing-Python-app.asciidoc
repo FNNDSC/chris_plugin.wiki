@@ -1,0 +1,109 @@
+:toc:
+
+This guide will show you how to convert (almost) any existing Python program into a
+https://github.com/FNNDSC/chris_plugin/wiki/About-ChRIS-Plugins#ds-plugins[_ChRIS_ _ds_ plugin]!
+
+:sectnums:
+
+== Install `chris_plugin`
+
+[source,shell]
+----
+pip install -U chris_plugin
+----
+
+== Use `argparse`
+
+Chances are, your Python program is already using
+https://docs.python.org/3/library/argparse.html[argparse].
+If not, then you'll need to add it:
+
+.app.py
+[source,python]
+----
+from argparse import ArgumentParser
+parser = ArgumentParser()
+----
+
+== Add a `main` function
+
+You probably have this too, though here we need to do something special:
+
+A _ChRIS_ plugin processes data from an input directory and writes its results to an output directory.
+Hence these data directories should be parameters to your `main` function.
+
+The `main` function should be decorated with the `@chris_plugin` decorator,
+which takes the `parser` you created.
+
+.app.py
+[source,python]
+----
+from chris_plugin import chris_plugin
+
+@chris_plugin(parser)
+def main(options, inputdir, outputdir):
+    ...
+----
+
+
+== Customize `setup.py`
+
+Once again, your app should already have a `setup.py`!
+
+As a command-line app, `setup.py` must specify
+https://setuptools.pypa.io/en/latest/userguide/entry_point.html[entrypoints].
+
+It should look like this:
+
+.setup.py
+[source,python]
+----
+setup(
+    name             = 'chris-plugin-example',
+    version          = '1.0.0',
+    description      = 'A ChRIS DS plugin that I made',
+    author           = 'FNNDSC',
+    author_email     = 'dev@babyMRI.org',
+    url              = 'https://github.com/FNNDSC/chris-plugin-example',
+    # if your app is a single script file, use py_modules
+    # if your app is a folder containing Python packages, set packages=...
+    py_modules       = ['app'],
+    install_requires = ['chris_plugin'],
+    license          = 'MIT',
+    python_requires  = '>=3.10',
+    entry_points     = {
+        'console_scripts': [
+            # here you need to declare the name of your executable program
+            # and your main function
+            'my_command = app:main'
+            ]
+        }
+)
+----
+
+
+== Create `Dockerfile`
+
+`Dockerfile` are instructions for how to build a container image from your source code.
+
+.Dockerfile
+[source,Dockerfile]
+----
+FROM python:3.10
+WORKDIR /usr/local/src
+COPY . .
+RUN pip install .
+CMD ["my_command", "--help"]
+----
+
+== Done!
+
+A JSON description of your _ChRIS_ plugin can be created using the `chris_plugin_info` command:
+
+[source,shell]
+----
+chris_plugin_info > description.json
+----
+
+You can upload `description.json` to https://chrisstore.co
+
