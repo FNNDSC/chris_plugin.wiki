@@ -8,8 +8,24 @@ There are three types of _ChRIS_ plugins:
 - "fs" _feed synthesis_ plugins create data, without taking input files
 - "ts" _topology synthesis_ plugins are special, they are directly associated with the _ChRIS_ backend API itself
 
+[#ds]
 === _ds_ Plugins
 
 _ds_ plugins are the most common type of plugins.
 For example, the _ds_ plugin https://github.com/FNNDSC/pl-infantfs[pl-infantfs]
 takes in a NIFTI file as input, and in its output directory it creates brain segmentation and surface files.
+
+[source,shell]
+----
+programname [--option value...] inputdir/ outputdir/
+----
+
+[#fs]
+=== _fs_ Plugins
+
+_fs_ plugins create data in an output directory. They do not consume input files.
+
+[source,shell]
+----
+programname [--option value...] outputdir/
+----
