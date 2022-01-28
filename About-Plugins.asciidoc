@@ -29,3 +29,9 @@ _fs_ plugins create data in an output directory. They do not consume input files
 ----
 programname [--option value...] outputdir/
 ----
+
+
+[#ts]
+=== _ts_ Plugins
+
+_ts_ plugins are special cases which are not usually created by community developers.
