@@ -3,6 +3,8 @@
 This guide will show you how to convert (almost) any existing Python program into a
 https://github.com/FNNDSC/chris_plugin/wiki/About-ChRIS-Plugins#ds-plugins[_ChRIS_ _ds_ plugin]!
 
+NOTE: this guide assumes working knowledge of Python and Docker.
+
 :sectnums:
 
 == Install `chris_plugin`
@@ -40,7 +42,7 @@ which takes the `parser` you created.
 ----
 from chris_plugin import chris_plugin
 
-@chris_plugin(parser)
+@chris_plugin(parser=parser)
 def main(options, inputdir, outputdir):
     ...
 ----
